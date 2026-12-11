@@ -21,49 +21,49 @@ const DIARY_DATA = {
       title: "নতুন দিনলিপির প্রথম পাতা",
       subtitle: "কোড আর কাগজের মিশেলে নিজের ওয়েব ডায়েরি শুরু",
       mood: "✨",
-      file: "entries/2026-12-11.html"
+      file: "d/d7.html"
     },
     {
       date: "2026-12-10",
       title: "শীতের বিকেল ও কিছু ভাবনা",
       subtitle: "পড়াশোনা, চা আর সন্ধ্যা নামার গল্প",
       mood: "😌",
-      file: "entries/2026-12-10.html"
+      file: "d/d6.html"
     },
     {
       date: "2026-12-09",
       title: "গণিতের একটি মজার সমস্যা",
       subtitle: "খাতার পাতায় জ্যামিতি আর যুক্তির খেলা",
       mood: "🤔",
-      file: "entries/2026-12-09.html"
+      file: "d/d5.html"
     },
     {
       date: "2026-12-08",
       title: "গল্পের বইয়ের পাতায় ডুবে থাকা",
       subtitle: "ক্লাস শেষে নিরিবিলি দুপুরের পাঠ",
       mood: "😊",
-      file: "entries/2026-12-08.html"
+      file: "d/d4.html"
     },
     {
       date: "2026-12-07",
       title: "কোডিং এবং নতুন ডিজাইন আইডিয়া",
       subtitle: "ওয়েবপেজের লেআউট নিয়ে পরীক্ষা-নিরীক্ষা",
       mood: "💻",
-      file: "entries/2026-12-07.html"
+      file: "d/d3.html"
     },
     {
       date: "2026-12-06",
       title: "কুয়াশা ভেজা সকাল",
       subtitle: "পঞ্চগড়ের শীতের আমেজ আর সকালের হাঁটা",
       mood: "🌫️",
-      file: "entries/2026-12-06.html"
+      file: "d/d2.html"
     },
     {
       date: "2026-12-05",
       title: "সপ্তাহের শুরু ও নতুন লক্ষ্য",
       subtitle: "আগামী দিনগুলোর কাজের তালিকা ও পরিকল্পনা",
       mood: "📌",
-      file: "entries/2026-12-05.html"
+      file: "d/d1.html"
     }
   ]
 };
