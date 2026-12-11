@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>দিনলিপি — আহনাফ আবিদ অম্লান</title>
+  <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --paper: #fffdf9;
+      --paper-alt: #f9f4ea;
+      --ink: #2a211b;
+      --muted: #786a5e;
+      --accent: #b84a27;
+      --accent-soft: #faeae4;
+      --border: #e5dac9;
+      --shadow: 0 12px 32px rgba(42, 33, 27, 0.06);
+      --gold: #c98a1d;
+    }
+
+    [data-theme="dark"] {
+      --bg: #171412;
+      --paper: #211d1a;
+      --paper-alt: #28231f;
+      --ink: #ede6dc;
+      --muted: #9e9183;
+      --accent: #e0724c;
+      --accent-soft: #36241d;
+      --border: #362f29;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --gold: #e6ac45;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: 'Hind Siliguri', sans-serif;
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--paper) 90%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-title {
+      font-family: 'Galada', cursive;
+      font-size: 1.65rem;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-left: 1px solid var(--border);
+      padding-left: 10px;
+    }
+
+    .theme-btn {
+      background: var(--paper-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    .about-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ribbon {
+      position: absolute;
+      top: 0;
+      right: 34px;
+      width: 24px;
+      height: 50px;
+      background: var(--accent);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 3px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 12px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+
+    .about-name {
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .about-tagline {
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .about-bio {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 68ch;
+      margin-bottom: 14px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .pill {
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 99px;
+      color: var(--ink);
+    }
+
+    .section-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .sec-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .cal-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cal-nav-btn {
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .cal-month-label {
+      font-weight: 700;
+      min-width: 140px;
+      text-align: center;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1 / 0.92;
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-decoration: none;
+      color: var(--ink);
+      transition: all 0.2s ease;
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .cal-cell.has-entry {
+      border-color: var(--accent);
+      background: var(--paper);
+      cursor: pointer;
+    }
+
+    .cal-cell.has-entry:hover {
+      transform: translateY(-2px);
+      background: var(--accent-soft);
+    }
+
+    .cal-cell.marked {
+      background: color-mix(in srgb, var(--gold) 14%, var(--paper));
+      border-color: var(--gold);
+    }
+
+    .cal-num {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .cal-mark {
+      font-size: 0.85rem;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .cal-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      top: 7px;
+      right: 7px;
+    }
+
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .marked-notes-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .marked-chip {
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+    }
+
+    .month-group {
+      margin-bottom: 26px;
+    }
+
+    .month-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .month-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .month-badge {
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 8px;
+    }
+
+    .month-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .entry-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 18px;
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: all 0.2s ease;
+    }
+
+    .entry-row:hover {
+      border-color: var(--accent);
+      background: var(--paper);
+      transform: translateX(4px);
+    }
+
+    .entry-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .date-box {
+      min-width: 56px;
+      text-align: center;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+
+    .date-day {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .date-weekday {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .entry-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+    }
+
+    .entry-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .entry-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      .about-grid { grid-template-columns: 1fr; text-align: center; }
+      .avatar { margin: 0 auto; }
+      .meta-pills { justify-content: center; }
+      .entry-row { flex-direction: column; align-items: flex-start; }
+      .entry-right { align-self: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-title">আমার দিনলিপি</span>
+        <span class="brand-sub">ব্যক্তিগত স্মৃতি ও ভাবনা</span>
+      </a>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 ডার্ক মোড</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="about-card">
+      <div class="ribbon"></div>
+      <div class="about-grid">
+        <div class="avatar" id="profileAvatar">✍️</div>
+        <div>
+          <span class="about-badge">আমার সম্পর্কে</span>
+          <h1 class="about-name" id="profileName"></h1>
+          <div class="about-tagline" id="profileTagline"></div>
+          <p class="about-bio" id="profileBio"></p>
+          <div class="meta-pills" id="profilePills"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="sec-head">
+        <h2 class="sec-title">📅 দিনপঞ্জি ও বিশেষ দিন</h2>
+        <div class="cal-controls">
+          <button class="cal-nav-btn" onclick="changeMonth(-1)">◀</button>
+          <span class="cal-month-label" id="calMonthLabel"></span>
+          <button class="cal-nav-btn" onclick="changeMonth(1)">▶</button>
+        </div>
+      </div>
+      <div class="cal-weekdays">
+        <div>রবি</div><div>সোম</div><div>মঙ্গল</div><div>বুধ</div><div>বৃহঃ</div><div>শুক্র</div><div>শনি</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span><strong style="color:var(--accent);">●</strong> ডায়েরির পাতা আছে (ক্লিক করলে খুলবে)</span>
+        <span>⭐ বিশেষ দিন</span>
+        <span>❤️ প্রিয় স্মৃতি</span>
+        <span>📌 গুরুত্বপূর্ণ</span>
+        <span>🌧️ ভাবুক দিন</span>
+      </div>
+      <div class="marked-notes-list" id="markedNotesList"></div>
+    </section>
+
+    <section class="section-card">
+      <div class="sec-head">
+        <h2 class="sec-title">📖 মাস ও তারিখ অনুযায়ী ডায়েরি</h2>
+        <span style="font-size:0.84rem; color:var(--muted);">যেকোনো তারিখে ক্লিক করলে ওই দিনের আলাদা পাতা খুলবে</span>
+      </div>
+      <div id="entriesContainer"></div>
+    </section>
+  </main>
+
+  <script src="entries-list.js"></script>
+  <script>
+    const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+    const toBn = (n) => String(n).replace(/\d/g, d => bnDigits[d]);
+    const bnMonths = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+    const bnWeekdays = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+
+    let currentYear = 2026;
+    let currentMonth = 11;
+
+    function toggleTheme() {
+      const isDark = document.body.getAttribute('data-theme') === 'dark';
+      document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeBtn').textContent = isDark ? '🌙 ডার্ক মোড' : '☀️ লাইট মোড';
+      localStorage.setItem('diary_theme', isDark ? 'light' : 'dark');
+    }
+
+    if (localStorage.getItem('diary_theme') === 'dark') {
+      document.body.setAttribute('data-theme', 'dark');
+      document.getElementById('themeBtn').textContent = '☀️ লাইট মোড';
+    }
+
+    function renderProfile() {
+      const p = DIARY_DATA.profile;
+      const avatarEl = document.getElementById('profileAvatar');
+      if (p.avatarImage) {
+        avatarEl.innerHTML = `<img src="${p.avatarImage}" alt="${p.name}">`;
+      } else {
+        avatarEl.textContent = p.avatarEmoji || '✍️';
+      }
+      document.getElementById('profileName').textContent = p.name;
+      document.getElementById('profileTagline').textContent = p.tagline;
+      document.getElementById('profileBio').textContent = p.bio;
+      document.getElementById('profilePills').innerHTML = `
+        <span class="pill">📍 ${p.location}</span>
+        <span class="pill">🏫 ${p.institution}</span>
+        <span class="pill">📖 মোট পাতা: ${toBn(DIARY_DATA.entries.length)}টি</span>
+        <span class="pill">⭐ মার্ক করা দিন: ${toBn(Object.keys(DIARY_DATA.markedDays).length)}টি</span>
+      `;
+    }
+
+    function changeMonth(delta) {
+      currentMonth += delta;
+      if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+      if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      document.getElementById('calMonthLabel').textContent = `${bnMonths[currentMonth]} ${toBn(currentYear)}`;
+      const grid = document.getElementById('calGrid');
+      grid.innerHTML = '';
+
+      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+      const entryMap = {};
+      DIARY_DATA.entries.forEach(e => { entryMap[e.date] = e; });
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-cell empty';
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const entry = entryMap[iso];
+        const mark = DIARY_DATA.markedDays[iso];
+
+        const cell = document.createElement(entry ? 'a' : 'div');
+        if (entry) cell.href = entry.file;
+        cell.className = `cal-cell ${entry ? 'has-entry' : ''} ${mark ? 'marked' : ''}`;
+        cell.title = [entry ? entry.title : '', mark ? mark.note : ''].filter(Boolean).join(' — ');
+
+        cell.innerHTML = `
+          ${entry ? '<span class="cal-dot"></span>' : ''}
+          <span class="cal-num">${toBn(d)}</span>
+          ${mark ? `<span class="cal-mark">${mark.icon}</span>` : ''}
+        `;
+        grid.appendChild(cell);
+      }
+
+      const notesContainer = document.getElementById('markedNotesList');
+      const monthPrefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
+      const monthMarks = Object.entries(DIARY_DATA.markedDays).filter(([k]) => k.startsWith(monthPrefix));
+      notesContainer.innerHTML = monthMarks.map(([dateStr, info]) => {
+        const dayNum = toBn(parseInt(dateStr.split('-')[2], 10));
+        return `<span class="marked-chip">${info.icon} <strong>${dayNum} ${bnMonths[currentMonth]}:</strong> ${info.note}</span>`;
+      }).join('');
+    }
+
+    function renderEntries() {
+      const container = document.getElementById('entriesContainer');
+      const sorted = [...DIARY_DATA.entries].sort((a, b) => b.date.localeCompare(a.date));
+      const groups = {};
+
+      sorted.forEach(item => {
+        const [y, m] = item.date.split('-');
+        const key = `${bnMonths[parseInt(m, 10) - 1]} ${toBn(y)}`;
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(item);
+      });
+
+      container.innerHTML = Object.entries(groups).map(([monthTitle, items]) => `
+        <div class="month-group">
+          <div class="month-header">
+            <span class="month-badge">${monthTitle}</span>
+            <div class="month-line"></div>
+          </div>
+          ${items.map(item => {
+            const dt = new Date(item.date + 'T00:00:00');
+            const dayNum = toBn(dt.getDate());
+            const weekday = bnWeekdays[dt.getDay()];
+            const mark = DIARY_DATA.markedDays[item.date];
+            return `
+              <a href="${item.file}" class="entry-row">
+                <div class="entry-left">
+                  <div class="date-box">
+                    <div class="date-day">${dayNum}</div>
+                    <div class="date-weekday">${weekday}</div>
+                  </div>
+                  <div>
+                    <div class="entry-title">${item.mood || ''} ${item.title}${mark ? mark.icon : ''}</div>
+                    <div class="entry-sub">${item.subtitle || ''}</div>
+                  </div>
+                </div>
+                <div class="entry-right">
+                  <span>পাতাটি খুলুন</span>
+                  <span>→</span>
+                </div>
+              </a>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    renderProfile();
+    renderCalendar();
+    renderEntries();
+  </script>
+</body>
+</html>
